@@ -1,24 +1,29 @@
 import { meta, shopify, starbucks, tesla } from "../assets/images";
 import {
+    // aws,
+    // adobeAnalytics,
     car,
     contact,
     css,
+    // docker,
     estate,
-    express,
+    // firebase,
     git,
     github,
+    // googleCloud,
+    // googleAds,
     html,
     javascript,
+    // jquery,
+    // kubernetes,
     linkedin,
-    mongodb,
-    motion,
     mui,
     nextjs,
     nodejs,
-    pricewise,
+    // python,
     react,
-    redux,
-    sass,
+    // sql,
+    // SwiftUI,
     snapgram,
     summiz,
     tailwindcss,
@@ -27,26 +32,6 @@ import {
 } from "../assets/icons";
 
 export const skills = [
-    {
-        imageUrl: css,
-        name: "CSS",
-        type: "Frontend",
-    },
-    {
-        imageUrl: express,
-        name: "Express",
-        type: "Backend",
-    },
-    {
-        imageUrl: git,
-        name: "Git",
-        type: "Version Control",
-    },
-    {
-        imageUrl: github,
-        name: "GitHub",
-        type: "Version Control",
-    },
     {
         imageUrl: html,
         name: "HTML",
@@ -58,14 +43,9 @@ export const skills = [
         type: "Frontend",
     },
     {
-        imageUrl: mongodb,
-        name: "MongoDB",
-        type: "Database",
-    },
-    {
-        imageUrl: motion,
-        name: "Motion",
-        type: "Animation",
+        imageUrl: css,
+        name: "css",
+        type: "Frontend",
     },
     {
         imageUrl: mui,
@@ -78,25 +58,20 @@ export const skills = [
         type: "Frontend",
     },
     {
-        imageUrl: nodejs,
-        name: "Node.js",
-        type: "Backend",
-    },
-    {
         imageUrl: react,
         name: "React",
         type: "Frontend",
     },
-    {
-        imageUrl: redux,
-        name: "Redux",
-        type: "State Management",
-    },
-    {
-        imageUrl: sass,
-        name: "Sass",
-        type: "Frontend",
-    },
+    // {
+    //     imageUrl: jquery,
+    //     name: "Jquery",
+    //     type: "Frontend",
+    // },
+    // {
+    //     imageUrl: SwiftUI,
+    //     name: "Swift UI",
+    //     type: "Frontend",
+    // },
     {
         imageUrl: tailwindcss,
         name: "Tailwind CSS",
@@ -106,7 +81,62 @@ export const skills = [
         imageUrl: typescript,
         name: "TypeScript",
         type: "Frontend",
-    }
+    },
+    {
+        imageUrl: nodejs,
+        name: "Node.js",
+        type: "Backend",
+    },
+    // {
+    //     imageUrl: python,
+    //     name: "Python",
+    //     type: "Backend",
+    // },
+    // {
+    //     imageUrl: kubernetes,
+    //     name: "Kubernetes",
+    //     type: "Backend",
+    // },
+    // {
+    //     imageUrl: docker,
+    //     name: "Docker",
+    //     type: "Backend",
+    // },
+    // {
+    //     imageUrl: sql,
+    //     name: "SQL",
+    //     type: "Database",
+    // },
+    // {
+    //     imageUrl: googleCloud,
+    //     name: "Google Cloud",
+    //     type: "Database",
+    // },
+    // {
+    //     imageUrl: firebase,
+    //     name: "Google Firebase",
+    //     type: "Database",
+    // },
+    // {
+    //     imageUrl: aws,
+    //     name: "AWS",
+    //     type: "Database",
+    // },
+    {
+        imageUrl: git,
+        name: "Git",
+        type: "Version Control",
+    },
+    {
+        imageUrl: github,
+        name: "GitHub",
+        type: "Version Control",
+    },    
+    // {
+    //     imageUrl: googleAds,
+    //     name: "Google Ads",
+    //     type: "Data & Analytics tools",
+    // },
 ];
 
 export const experiences = [
@@ -183,13 +213,6 @@ export const socialLinks = [
 ];
 
 export const projects = [
-    {
-        iconUrl: pricewise,
-        theme: 'btn-back-red',
-        name: 'Amazon Price Tracker',
-        description: 'Developed a web application that tracks and notifies users of price changes for products on Amazon, helping users find the best deals.',
-        link: 'https://github.com/adrianhajdin/pricewise',
-    },
     {
         iconUrl: threads,
         theme: 'btn-back-green',
