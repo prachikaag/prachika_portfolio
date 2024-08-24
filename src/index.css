@@ -118,16 +118,16 @@ body:has(.card[data-color="green"]:hover) {
   background: linear-gradient(135deg, #ff4b1f -20%, #ff9068 120%);
 }
 
-.block-container .btn-back-green {
-  background: linear-gradient(135deg, #adfda2 -20%, #11d3f3 120%);
+.block-container .btn-back-red {
+  background: linear-gradient(135deg, #b7211e -20%, #e3cec5 120%);
 }
 
 .block-container .btn-back-yellow {
   background: linear-gradient(135deg, #f7971e -20%, #ffd200 120%);
 }
 
-.block-container .btn-back-blue {
-  background: linear-gradient(135deg, #0061ff -20%, #60efff 120%);
+.block-container .btn-back-purple {
+  background: linear-gradient(135deg, #602baf -20%, #701b7f 120%);
 }
 
 .block-container .btn-back-orange {

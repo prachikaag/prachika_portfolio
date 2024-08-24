@@ -1,34 +1,43 @@
 import { meta, shopify, starbucks, tesla } from "../assets/images";
 import {
-    // aws,
-    // adobeAnalytics,
+    aws,
+    adobeAnalytics,
     car,
     contact,
     css,
-    // docker,
+    cpf,
+    docker,
     estate,
-    // firebase,
+    firebase,
     git,
     github,
-    // googleCloud,
-    // googleAds,
+    googleCloud,
+    googleAds,
     html,
+    ig,
+    jira,
     javascript,
-    // jquery,
-    // kubernetes,
+    jquery,
+    kubernetes,
     linkedin,
     mui,
+    nyu,
     nextjs,
     nodejs,
-    // python,
+    ovative,
+    python,
     react,
-    // sql,
-    // SwiftUI,
+    sql,
+    srm,
+    SwiftUI,
     snapgram,
     summiz,
+    tableau,
     tailwindcss,
     threads,
-    typescript
+    typescript,
+    yt,
+    zoomrx
 } from "../assets/icons";
 
 export const skills = [
@@ -62,16 +71,16 @@ export const skills = [
         name: "React",
         type: "Frontend",
     },
-    // {
-    //     imageUrl: jquery,
-    //     name: "Jquery",
-    //     type: "Frontend",
-    // },
-    // {
-    //     imageUrl: SwiftUI,
-    //     name: "Swift UI",
-    //     type: "Frontend",
-    // },
+    {
+        imageUrl: jquery,
+        name: "Jquery",
+        type: "Frontend",
+    },
+    {
+        imageUrl: SwiftUI,
+        name: "Swift UI",
+        type: "Frontend",
+    },
     {
         imageUrl: tailwindcss,
         name: "Tailwind CSS",
@@ -87,41 +96,41 @@ export const skills = [
         name: "Node.js",
         type: "Backend",
     },
-    // {
-    //     imageUrl: python,
-    //     name: "Python",
-    //     type: "Backend",
-    // },
-    // {
-    //     imageUrl: kubernetes,
-    //     name: "Kubernetes",
-    //     type: "Backend",
-    // },
-    // {
-    //     imageUrl: docker,
-    //     name: "Docker",
-    //     type: "Backend",
-    // },
-    // {
-    //     imageUrl: sql,
-    //     name: "SQL",
-    //     type: "Database",
-    // },
-    // {
-    //     imageUrl: googleCloud,
-    //     name: "Google Cloud",
-    //     type: "Database",
-    // },
-    // {
-    //     imageUrl: firebase,
-    //     name: "Google Firebase",
-    //     type: "Database",
-    // },
-    // {
-    //     imageUrl: aws,
-    //     name: "AWS",
-    //     type: "Database",
-    // },
+    {
+        imageUrl: python,
+        name: "Python",
+        type: "Backend",
+    },
+    {
+        imageUrl: kubernetes,
+        name: "Kubernetes",
+        type: "Backend",
+    },
+    {
+        imageUrl: docker,
+        name: "Docker",
+        type: "Backend",
+    },
+    {
+        imageUrl: sql,
+        name: "SQL",
+        type: "Database",
+    },
+    {
+        imageUrl: googleCloud,
+        name: "Google Cloud",
+        type: "Database",
+    },
+    {
+        imageUrl: firebase,
+        name: "Google Firebase",
+        type: "Database",
+    },
+    {
+        imageUrl: aws,
+        name: "AWS",
+        type: "Database",
+    },
     {
         imageUrl: git,
         name: "Git",
@@ -132,68 +141,100 @@ export const skills = [
         name: "GitHub",
         type: "Version Control",
     },    
-    // {
-    //     imageUrl: googleAds,
-    //     name: "Google Ads",
-    //     type: "Data & Analytics tools",
-    // },
+    {
+        imageUrl: googleAds,
+        name: "Google Ads",
+        type: "Data & Analytics tools",
+    },
+    {
+        imageUrl: adobeAnalytics,
+        name: "Adobe Analytics",
+        type: "Data & Analytics tools",
+    },
+    {
+        imageUrl: tableau,
+        name: "Tableau",
+        type: "Data & Analytics tools",
+    },
+    {
+        imageUrl: jira,
+        name: "JIRA",
+        type: "Product & Project Management",
+    },
 ];
 
 export const experiences = [
     {
-        title: "React.js Developer",
-        company_name: "Starbucks",
-        icon: starbucks,
-        iconBg: "#accbe1",
-        date: "March 2020 - April 2021",
+        title: "Senior Solutions Architect",
+        company_name: "Ovative Group",
+        icon: ovative,
+        iconBg: "white",
+        date: "June 2022 - present",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Spearheaded cross-client A/B testing initiatives (JavaScript, jQuery, HTML, and CSS) to optimize front-end experience across versatile platforms to maximize return, achieving a 33% customer engagement lift and driving $1.5M+ revenue. ",
+            "Collaborated with UX design and Marketing teams to lead site migration, devised action plans and optimized workflows accelerating innovation, resulting in a 25% lift in delivery efficiency via process improvement and bottleneck reductions.",
+            "Led web analytics initiatives utilizing Google Ads, Google Cloud, Adobe Analytics and AWS. Leveraged server-side tagging and pixel deployment for e-commerce funnel analysis, debugging driving digital advertising via improved user-experience. ",
+            "Automated geo data processing (ETL, SQL and Python), decreasing data preparation time by 85% (from 20 to 3 sec).",
+            "Drove operational excellence through mentoring and problem solving, by training junior engineers and peers from customer-facing business intelligence teams on front-end development best practices, improving productivity.",
+            "Recognized as a nominee for 32 under 32 Adweek Minnesota 2024, celebrating young professionals in marketing."
         ],
     },
+    // {
+    //     title: "Master of Science in Computer Science",
+    //     company_name: "New York University",
+    //     icon: nyu,
+    //     iconBg: "white",
+    //     date: "Sep 2021 - May 2023",
+    //     points: [],
+    // },
     {
-        title: "React Native Developer",
-        company_name: "Tesla",
-        icon: tesla,
-        iconBg: "#fbc3bc",
-        date: "Jan 2021 - Feb 2022",
+        title: "Data and Business Analyst",
+        company_name: "ZoomRx",
+        icon: zoomrx,
+        iconBg: "white",
+        date: "Jul 2020 - May 2021",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Orchestrated tailored marketing analysis, driving 25% and 18% market growth for clients valued at $100B and $140B.",
+            "Leveraged Data Engineering tools (Python, SQL, R),  for large-scale systems data analysis, enhancing decision-making.",
+            "Partnered with cross-functional teams to develop Tableau dashboards, empowering stakeholders with practical insights.",
         ],
     },
+    // {
+    //     title: "Bachelor of Technology in Information Technology",
+    //     company_name: "SRM University",
+    //     icon: nyu,
+    //     iconBg: "white",
+    //     date: "Sep 2016 - Jun 2020",
+    //     points: [],
+    // },
     {
-        title: "Web Developer",
-        company_name: "Shopify",
-        icon: shopify,
-        iconBg: "#b7e4c7",
-        date: "Jan 2022 - Jan 2023",
+        title: "Full Stack Intern",
+        company_name: "Cyber Peace Foundation",
+        icon: cpf,
+        iconBg: "white",
+        date: "Feb 2020 - Jun 2020",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
-        ],
-    },
-    {
-        title: "Full stack Developer",
-        company_name: "Meta",
-        icon: meta,
-        iconBg: "#a2d2ff",
-        date: "Jan 2023 - Present",
-        points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Built a chatbot using Natural Language Processing, achieving 80% sentiment analysis accuracy, tested by 300k users.",
+            "Implemented an oil refinery management website with Honeypot network setup and front end development tools, and AWS for back-end integration successfully detecting and mitigating over 150 cyber attacks in the first month of operation.",
         ],
     },
 ];
-
+export const education = [
+    {
+        program: "Master of Science in Computer Science",
+        school_name: "New York University",
+        icon: nyu,
+        iconBg: "white",
+        date: "Sep 2021 - May 2023",
+    },
+    {
+        program: "Bachelor of Technology in Information Technology",
+        school_name: "SRM University",
+        icon: srm,
+        iconBg: "white",
+        date: "Sep 2016 - Jun 2020",
+    }
+]
 export const socialLinks = [
     {
         name: 'Contact',
@@ -203,49 +244,30 @@ export const socialLinks = [
     {
         name: 'GitHub',
         iconUrl: github,
-        link: 'https://github.com/YourGitHubUsername',
+        link: 'https://github.com/prachikaag',
     },
     {
         name: 'LinkedIn',
         iconUrl: linkedin,
-        link: 'https://www.linkedin.com/in/YourLinkedInUsername',
+        link: 'https://www.linkedin.com/in/prachika-agarwal/',
     }
 ];
 
 export const projects = [
     {
-        iconUrl: threads,
-        theme: 'btn-back-green',
-        name: 'Full Stack Threads Clone',
-        description: 'Created a full-stack replica of the popular discussion platform "Threads," enabling users to post and engage in threaded conversations.',
-        link: 'https://github.com/adrianhajdin/threads',
+        iconUrl: yt,
+        theme: 'btn-back-red',
+        name: 'YouTube Clone',
+        description: 'Deployed and hosted a YouTube App clone, integrating YouTube APIs to fetch video information and providing users with a seamless browsing experience for their favorite videos. Optimized interface for compatibility across various devices.',
+        liveLink: 'https://curious-profiterole-56fc38.netlify.app/',
+        githubLink: 'https://github.com/prachikaag/YoutubeApp'
     },
     {
-        iconUrl: car,
-        theme: 'btn-back-blue',
-        name: 'Car Finding App',
-        description: 'Designed and built a mobile app for finding and comparing cars on the market, streamlining the car-buying process.',
-        link: 'https://github.com/adrianhajdin/project_next13_car_showcase',
+        iconUrl: ig,
+        theme: 'btn-back-purple',
+        name: 'Instgram App with OpenAI Integration',
+        description: 'Developed an Instagram app with SwiftUI and Firebase for secure sessions and efficient data handling using Firestore and Firebase Storage enabling user to login, edit info, upload posts, feeds, data storage, search users and messaging. Increased user engagement and app functionality by integrating OpenAI chatbot for quick, interactive conversations',
+        liveLink: '',
+        githubLink: 'https://github.com/prachikaag/Instagram'
     },
-    {
-        iconUrl: snapgram,
-        theme: 'btn-back-pink',
-        name: 'Full Stack Instagram Clone',
-        description: 'Built a complete clone of Instagram, allowing users to share photos and connect with friends in a familiar social media environment.',
-        link: 'https://github.com/adrianhajdin/social_media_app',
-    },
-    {
-        iconUrl: estate,
-        theme: 'btn-back-black',
-        name: 'Real-Estate Application',
-        description: 'Developed a web application for real estate listings, facilitating property searches and connecting buyers with sellers.',
-        link: 'https://github.com/adrianhajdin/projects_realestate',
-    },
-    {
-        iconUrl: summiz,
-        theme: 'btn-back-yellow',
-        name: 'AI Summarizer Application',
-        description: 'App that leverages AI to automatically generate concise & informative summaries from lengthy text content, or blogs.',
-        link: 'https://github.com/adrianhajdin/project_ai_summarizer',
-    }
 ];
