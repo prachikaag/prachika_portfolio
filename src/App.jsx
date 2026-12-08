@@ -9,7 +9,7 @@ const Router = import.meta.env.MODE === "streamlit" ? MemoryRouter : BrowserRout
 
 const App = () => {
   return (
-    <main className="bg-slate-300/20 h[100vh]">
+    <main className="bg-slate-300/20 min-h-screen">
         <Router>
             <Navbar/>
             <Routes>

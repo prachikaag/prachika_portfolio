@@ -24,19 +24,6 @@ that `streamlit_app.py` shows full-screen.
 2. On https://share.streamlit.io/deploy choose this repo and branch,
    and set **Main file path** to `streamlit_app.py`.
 
-### Contact form (EmailJS)
-
-The EmailJS keys are baked in at build time. Create a `.env.local` (git-ignored) before running
-`npm run build:streamlit`:
-
-```
-VITE_APP_EMAILJS_SERVICE_ID=...
-VITE_APP_EMAILJS_TEMPLATE_ID=...
-VITE_APP_EMAILJS_PUBLIC_KEY=...
-```
-
-EmailJS public keys are meant to be used in the browser, but anything in this file ends up in the committed bundle.
-
 ## Run the Streamlit version locally
 
 ```bash
