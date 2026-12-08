@@ -1,4 +1,4 @@
-import { meta, shopify, starbucks, tesla } from "../assets/images";
+import airops from "../assets/icons/airops.png";
 import {
     aws,
     adobeAnalytics,
@@ -165,28 +165,32 @@ export const skills = [
 
 export const experiences = [
     {
+        title: "Customer Integrations Engineer (Forward Deployed)",
+        company_name: "AirOps",
+        icon: airops,
+        iconBg: "white",
+        date: "Feb 2026 - present",
+        points: [
+            "Owned end-to-end delivery for 35+ enterprise customers, from discovery to production, integrating AI content workflows with 15+ CMS platforms via REST APIs and Python/TypeScript services.",
+            "Led pre-sales scoping and discovery, winning 7 of 8 enterprise POCs ($2.5M+ in contracts), with 10+ locales shipped during POC.",
+            "Built a production multi-agent system with Claude Code and MCP (subagents, tool calling, validation gates), cutting workflow builds from 3 days to 1 hour.",
+            "Designed LLM guardrails for agentic content edits (schema validation, human-in-the-loop review), preserving 20+ custom block types; adopted by Product as a new feature.",
+            "Debugged production errors across 5+ platforms and turned field learnings into runbooks and Loom enablement that made client teams self-sufficient.",
+        ],
+    },
+    {
         title: "Senior Solutions Architect",
         company_name: "Ovative Group",
         icon: ovative,
         iconBg: "white",
-        date: "June 2022 - present",
+        date: "Jun 2022 - Jan 2026",
         points: [
-            "Spearheaded cross-client A/B testing initiatives (JavaScript, jQuery, HTML, and CSS) to optimize front-end experience across versatile platforms to maximize return, achieving a 33% customer engagement lift and driving $1.5M+ revenue. ",
-            "Collaborated with UX design and Marketing teams to lead site migration, devised action plans and optimized workflows accelerating innovation, resulting in a 25% lift in delivery efficiency via process improvement and bottleneck reductions.",
-            "Led web analytics initiatives utilizing Google Ads, Google Cloud, Adobe Analytics and AWS. Leveraged server-side tagging and pixel deployment for e-commerce funnel analysis, debugging driving digital advertising via improved user-experience. ",
-            "Automated geo data processing (ETL, SQL and Python), decreasing data preparation time by 85% (from 20 to 3 sec).",
-            "Drove operational excellence through mentoring and problem solving, by training junior engineers and peers from customer-facing business intelligence teams on front-end development best practices, improving productivity.",
-            "Recognized as a nominee for 32 under 32 Adweek Minnesota 2024, celebrating young professionals in marketing."
+            "Partnered with enterprise retail clients to scope and ship A/B testing programs (JavaScript, jQuery, HTML, CSS) on Optimizely, Adobe Target, and Monetate, driving a 33% engagement lift and $15M+ in revenue growth.",
+            "Built a production internal data platform (Python, React, API integrations, ETL pipelines) that cut data preparation time by 15 hours; 4 teams and 13 clients adopted it within its first month.",
+            "Deployed Conversion API, server-side tagging, and pixels to optimize e-commerce funnel conversion, and led cross-functional site migrations that improved delivery efficiency by 25%.",
+            "Recognized as a Nominee, Adweek 32 Under 32 Minnesota 2024.",
         ],
     },
-    // {
-    //     title: "Master of Science in Computer Science",
-    //     company_name: "New York University",
-    //     icon: nyu,
-    //     iconBg: "white",
-    //     date: "Sep 2021 - May 2023",
-    //     points: [],
-    // },
     {
         title: "Data and Business Analyst",
         company_name: "ZoomRx",
@@ -194,19 +198,11 @@ export const experiences = [
         iconBg: "white",
         date: "Jul 2020 - May 2021",
         points: [
-            "Orchestrated tailored marketing analysis, driving 25% and 18% market growth for clients valued at $100B and $140B.",
-            "Leveraged Data Engineering tools (Python, SQL, R),  for large-scale systems data analysis, enhancing decision-making.",
-            "Partnered with cross-functional teams to develop Tableau dashboards, empowering stakeholders with practical insights.",
+            "Designed patient surveys for pharma clients and cleaned and de-identified responses (PII removal).",
+            "Analyzed survey and market data in Python, SQL, and R, driving 25% and 18% growth for $100B+ clients.",
+            "Presented findings in client QBRs using Tableau dashboards built with cross-functional teams.",
         ],
     },
-    // {
-    //     title: "Bachelor of Technology in Information Technology",
-    //     company_name: "SRM University",
-    //     icon: nyu,
-    //     iconBg: "white",
-    //     date: "Sep 2016 - Jun 2020",
-    //     points: [],
-    // },
     {
         title: "Full Stack Intern",
         company_name: "Cyber Peace Foundation",
@@ -219,13 +215,14 @@ export const experiences = [
         ],
     },
 ];
+
 export const education = [
     {
         program: "Master of Science in Computer Science",
         school_name: "New York University",
         icon: nyu,
         iconBg: "white",
-        date: "Sep 2021 - May 2023",
+        date: "May 2023 · 3.72 / 4.0 GPA",
     },
     {
         program: "Bachelor of Technology in Information Technology",
@@ -234,7 +231,8 @@ export const education = [
         iconBg: "white",
         date: "Sep 2016 - Jun 2020",
     }
-]
+];
+
 export const socialLinks = [
     {
         name: 'Contact',
@@ -253,21 +251,64 @@ export const socialLinks = [
     }
 ];
 
+// Projects with an `emoji` instead of an `iconUrl` get a drawn badge.
 export const projects = [
     {
-        iconUrl: yt,
-        theme: 'btn-back-red',
-        name: 'YouTube Clone',
-        description: 'Deployed and hosted a YouTube App clone, integrating YouTube APIs to fetch video information and providing users with a seamless browsing experience for their favorite videos. Optimized interface for compatibility across various devices.',
-        liveLink: 'https://curious-profiterole-56fc38.netlify.app/',
-        githubLink: 'https://github.com/prachikaag/YoutubeApp'
+        emoji: '🩺',
+        name: 'Clinical Intake & Trial Matching Agent',
+        date: 'Dec 2026',
+        stack: ['Python', 'RAG', 'LLM evals', 'Streamlit'],
+        description: 'A privacy-first AI agent that redacts PII, runs adaptive symptom questioning, ranks possible conditions, and matches patients to clinical trials via RAG. Evaluated on the DDXPlus diagnosis benchmark and the NIST TREC Clinical Trials track.',
+        liveLink: '',
+        githubLink: 'https://github.com/prachikaag/clinical-intake-agent'
+    },
+    {
+        emoji: '🎬',
+        name: 'AI Video Production Agent',
+        date: 'Nov 2026',
+        stack: ['Claude Skills', 'MCP', 'Higgsfield API', 'Seedance'],
+        description: 'A multi-step agent that turns product photos into brand reels: it generates shot prompts, renders video via MCP, and auto-QCs the output with Claude Vision.',
+        liveLink: '',
+        githubLink: ''
     },
     {
         iconUrl: ig,
-        theme: 'btn-back-purple',
-        name: 'Instgram App with OpenAI Integration',
-        description: 'Developed an Instagram app with SwiftUI and Firebase for secure sessions and efficient data handling using Firestore and Firebase Storage enabling user to login, edit info, upload posts, feeds, data storage, search users and messaging. Increased user engagement and app functionality by integrating OpenAI chatbot for quick, interactive conversations',
+        name: 'Instagram App with OpenAI Integration',
+        stack: ['SwiftUI', 'Firebase', 'OpenAI'],
+        description: 'An Instagram app built with SwiftUI and Firebase (Firestore, Storage, secure sessions): login, profile editing, posts, feeds, user search and messaging, plus an OpenAI chatbot for quick, interactive conversations.',
         liveLink: '',
         githubLink: 'https://github.com/prachikaag/Instagram'
     },
+    {
+        iconUrl: yt,
+        name: 'YouTube Clone',
+        stack: ['React', 'YouTube API'],
+        description: 'A responsive YouTube clone that uses the YouTube APIs to fetch video information, giving users a seamless way to browse their favorite videos on any device.',
+        liveLink: 'https://curious-profiterole-56fc38.netlify.app/',
+        githubLink: 'https://github.com/prachikaag/YoutubeApp'
+    },
 ];
+
+// Grouped toolbox, as on the resume
+export const skillGroups = [
+    { name: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'SQL'] },
+    { name: 'Agents & AI', items: ['Claude Code', 'Claude Agent SDK', 'MCP', 'Multi-agent workflows', 'Codex', 'OpenAI API', 'Cursor', 'Prompt engineering', 'RAG', 'LLM evals'] },
+    { name: 'Web', items: ['React', 'HTML', 'CSS', 'Tailwind', 'REST APIs'] },
+    { name: 'CMS & DAM', items: ['WordPress', 'Webflow', 'Contentful', 'DatoCMS', 'Sanity', 'Strapi', 'Framer', 'HubSpot', 'PayloadCMS', 'Storyblok', 'AEM'] },
+    { name: 'Data & Analytics', items: ['BigQuery', 'Tableau', 'GA4', 'GTM', 'Adobe Analytics', 'Conversion API (CAPI)', 'Optimizely'] },
+];
+
+export const profile = {
+    name: "Prachika Agarwal",
+    role: "Forward Deployed Engineer · AI agents & integrations",
+    location: "New York",
+    email: "prachi11j@gmail.com",
+    linkedin: "https://www.linkedin.com/in/prachika-agarwal/",
+    github: "https://github.com/prachikaag",
+    bio: [
+        "I'm a Customer Integrations Engineer (Forward Deployed) at AirOps. I take enterprise customers from discovery to production, wiring AI content workflows into 15+ CMS platforms and building multi-agent systems with Claude Code and MCP.",
+        "Before that I spent three and a half years as a Senior Solutions Architect at Ovative Group, shipping A/B testing programs and an internal data platform for enterprise retailers, and I turned pharma market data into strategy at ZoomRx.",
+        "I hold a Master's in Computer Science from NYU, and these days I build AI agents on the side, from clinical trial matching to automated video production.",
+    ],
+    highlight: "Nominee, Adweek 32 Under 32 Minnesota 2024",
+};

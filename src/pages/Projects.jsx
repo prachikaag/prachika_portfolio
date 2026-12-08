@@ -1,85 +1,34 @@
-import { Link } from "react-router-dom";
+import { projects } from '../constants'
+import PageShell from '../components/PageShell'
+import Icon from '../components/Icon'
 
-import CTA from '../components/CTA'
-import { projects } from "../constants";
-import { arrow } from "../assets/icons";
-
-const Projects = () => {
-  console.log(projects.map((project) => (project.theme)))
-  return (
-    <section className='max-container'>
-      <h1 className='head-text'>
-        My <span className='blue-gradient_text font-semibold drop-shadow'>
-          Projects
-          </span>
-      </h1>
-      <div className='mt-5 flex flex-col gap-3 text-slate-500'>
-        <p>Software Engineer based in New York</p>
-      </div>
-      <div className='flex flex-wrap my-20 gap-16'>
-      {projects.map((project) => (
-          <div className='lg:w-[400px] w-full' key={project.name}>
-            <div className='block-container w-12 h-12'>
-              <div className={`btn-back rounded-xl ${project.theme}`} />
-              <div className='btn-front rounded-xl flex justify-center items-center'>
-                <img
-                  src={project.iconUrl}
-                  alt='threads'
-                  className='w-1/2 h-1/2 object-contain'
-                />
-              </div>
-            </div>
-
-            <div className='mt-5 flex flex-col'>
-              <h4 className='text-2xl font-poppins font-semibold'>
-                {project.name}
-              </h4>
-              <p className='mt-2 text-slate-500'>{project.description}</p>
-              <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'center'}}>
-                {project.liveLink && (
-                  <div className='mt-5 flex items-center gap-2 font-poppins'>
-                    <Link
-                      to={project.liveLink}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='font-semibold text-blue-600'
-                    >
-                      Live Link
-                    </Link>
-                    <img
-                      src={arrow}
-                      alt='arrow'
-                      className='w-4 h-4 object-contain'
-                    />
-                  </div>
-                )}
-                {project.githubLink && (
-                  <div className='mt-5 flex items-center gap-2 font-poppins'>
-                    <Link
-                      to={project.githubLink}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='font-semibold text-blue-600'
-                    >
-                      Github Link
-                    </Link>
-                    <img
-                      src={arrow}
-                      alt='arrow'
-                      className='w-4 h-4 object-contain'
-                    />
-                  </div>
-                )}
-              </div>
+const Projects = () => (
+  <PageShell kicker='[ WORKSHOP ]' title='Projects'>
+    <p className='lede'>AI agents and apps I've built. In the 3D world, each one is a glowing pedestal in the workshop.</p>
+    <div className='grid-2'>
+      {projects.map((p) => (
+        <article key={p.name} className='card project'>
+          <div className='card-head'>
+            <Icon src={p.iconUrl} emoji={p.emoji} className='card-icon' dark />
+            <div>
+              <h3>{p.name}</h3>
+              {p.date && <p className='muted'>{p.date}</p>}
             </div>
           </div>
-        ))}
-      </div>
-      <hr className='border-slate-200' />
-
-      <CTA />
-    </section>
-  )
-}
+          <p>{p.description}</p>
+          <div className='stack-tags'>
+            {p.stack.map((t) => (
+              <span key={t} className='chip'>{t}</span>
+            ))}
+          </div>
+          <div className='card-links'>
+            {p.liveLink && <a href={p.liveLink} target='_blank' rel='noopener noreferrer'>Live site ↗</a>}
+            {p.githubLink && <a href={p.githubLink} target='_blank' rel='noopener noreferrer'>Source ↗</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </PageShell>
+)
 
 export default Projects
