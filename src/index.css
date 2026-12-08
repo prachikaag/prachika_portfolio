@@ -9,6 +9,12 @@
   --green-rgb: 125 161 35;
 }
 
+html,
+body {
+  background-color: #ffffff;
+  color-scheme: light;
+}
+
 body {
   font-family: "Work Sans", sans-serif;
 }
