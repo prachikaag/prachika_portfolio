@@ -893,6 +893,320 @@ img.on-dark {
   to { transform: translate(30px, 110vh); }
 }
 
+/* ---------- record player ---------- */
+.record-player {
+  position: relative;
+}
+.holiday .record-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+.holiday .record-toggle[aria-expanded="true"] {
+  background: var(--gold);
+}
+.turntable {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.turntable.small {
+  width: 20px;
+  height: 20px;
+}
+.turntable.big {
+  width: 92px;
+  height: 76px;
+  background: linear-gradient(#a8743f, #7d5130);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.25);
+}
+.vinyl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #15151b 0 2px, #2c2c36 2px 3px);
+  display: grid;
+  place-items: center;
+}
+.turntable.big .vinyl {
+  inset: 6px auto auto 6px;
+  width: 58px;
+  height: 58px;
+  box-shadow: 0 0 0 3px #3a3a44;
+}
+.vinyl.is-spinning {
+  animation: vinyl-spin 1.8s linear infinite;
+}
+.vinyl-label {
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  line-height: 1;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+.tonearm {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 70%;
+  background: #d9d9e0;
+  transform-origin: top center;
+  transform: rotate(4deg);
+  transition: transform 500ms ease;
+}
+.turntable.big .tonearm {
+  top: 6px;
+  right: 9px;
+  width: 4px;
+  height: 46px;
+  border-bottom: 7px solid #c9c9d2;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.turntable.big .tonearm::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #9a9aa6;
+  border: 2px solid var(--ink);
+}
+.tonearm.is-on {
+  transform: rotate(32deg);
+}
+.turntable.small .tonearm.is-on {
+  transform: rotate(28deg);
+}
+
+.record-deck {
+  margin-top: 0.5rem;
+  width: 11rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.8rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--red);
+  animation: pop 200ms ease-out;
+}
+.deck-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+.deck-now {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--pixel);
+}
+.deck-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.deck-now strong {
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+.holiday .record-deck button {
+  min-width: 0;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.45rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  border-width: 2px;
+}
+.holiday .record-deck button:hover {
+  transform: translateY(-1px);
+}
+.holiday .deck-close {
+  margin-left: auto;
+  align-self: flex-start;
+  width: 2rem;
+  text-align: center;
+}
+.deck-songs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+.holiday .deck-songs button {
+  text-align: center;
+  white-space: nowrap;
+}
+.holiday .deck-songs button[aria-checked="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.deck-transport {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.holiday .deck-transport button {
+  width: 2.4rem;
+  height: 2.4rem;
+  text-align: center;
+  font-size: 1rem;
+}
+.holiday .deck-transport .deck-play {
+  width: 3rem;
+  background: var(--red);
+  color: #fff;
+}
+.deck-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--pixel);
+  font-size: 0.85rem;
+}
+.deck-volume input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.deck-volume-value {
+  width: 1.8rem;
+  text-align: right;
+}
+
+/* phones: the record button sits in the toolbar row, the deck opens as a card */
+.record-player.is-compact .deck-top {
+  flex-direction: row;
+  text-align: left;
+  gap: 0.75rem;
+}
+.record-player.is-compact .deck-songs {
+  grid-template-columns: 1fr 1fr;
+}
+.record-player.is-compact .record-deck {
+  margin: 0;
+  position: fixed;
+  z-index: 40;
+  top: 7.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  width: auto;
+}
+.holiday .record-player.is-compact .deck-transport button {
+  width: 3rem;
+  height: 2.8rem;
+}
+.holiday .record-player.is-compact .deck-transport .deck-play {
+  width: 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl.is-spinning {
+    animation-duration: 6s;
+  }
+}
+
+/* ---------- controls tour ---------- */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.tour-spot {
+  position: fixed;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 9999px rgba(8, 12, 32, 0.62), 0 0 18px 4px rgba(255, 210, 63, 0.55);
+  pointer-events: none;
+  transition: left 280ms ease, top 280ms ease, width 280ms ease, height 280ms ease;
+}
+.tour-spot.is-empty {
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 0;
+}
+.tour-card {
+  position: fixed;
+  width: min(330px, calc(100vw - 24px));
+  padding: 1.1rem 1.2rem 1rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--red);
+  transition: left 280ms ease, top 280ms ease;
+}
+.tour-count {
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.tour-card h2 {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--pixel);
+  font-size: 1.35rem;
+}
+.tour-card p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+.tour-actions .pixel-btn {
+  order: 2;
+}
+.tour-exits {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  color: #6b6f80;
+}
+.tour-text-btn {
+  font-family: var(--pixel);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tour-exits .tour-text-btn {
+  font-size: 0.8rem;
+  color: #4b5064;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot,
+  .tour-card {
+    transition: none;
+  }
+}
+
 /* ---------- character picker ---------- */
 .picker {
   position: absolute;

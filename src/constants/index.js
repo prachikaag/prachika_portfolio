@@ -259,7 +259,7 @@ export const projects = [
         date: 'Dec 2026',
         stack: ['Python', 'RAG', 'LLM evals', 'Streamlit'],
         description: 'A privacy-first AI agent that redacts PII, runs adaptive symptom questioning, ranks possible conditions, and matches patients to clinical trials via RAG. Evaluated on the DDXPlus diagnosis benchmark and the NIST TREC Clinical Trials track.',
-        liveLink: '',
+        liveLink: 'https://clinical-intake-agent.streamlit.app/Intake',
         githubLink: 'https://github.com/prachikaag/clinical-intake-agent'
     },
     {
@@ -268,7 +268,7 @@ export const projects = [
         date: 'Nov 2026',
         stack: ['Claude Skills', 'MCP', 'Higgsfield API', 'Seedance'],
         description: 'A multi-step agent that turns product photos into brand reels: it generates shot prompts, renders video via MCP, and auto-QCs the output with Claude Vision.',
-        liveLink: '',
+        liveLink: 'https://video-generator-higgsfield.streamlit.app/',
         githubLink: ''
     },
     {

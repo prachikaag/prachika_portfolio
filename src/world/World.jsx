@@ -5,7 +5,8 @@ import StationPanel from './StationPanel'
 import { STATIONS, SPAWN } from './worldData'
 import { profile } from '../constants'
 import { LIGHT_MODES } from './Festive'
-import { playJingle } from './jingle'
+import RecordPlayer from './RecordPlayer'
+import Tour, { tourSeen } from './Tour'
 import Joystick from './Joystick'
 import Minimap from './Minimap'
 
@@ -13,7 +14,7 @@ const VIEWS = [
   { id: 'follow', icon: '🎥', label: 'Follow', hint: 'Behind and above you' },
   { id: 'close', icon: '👀', label: 'Close-up', hint: 'Over your shoulder' },
   { id: 'overhead', icon: '🦅', label: 'Overhead', hint: "Bird's-eye view" },
-  { id: 'island', icon: '🏝', label: 'Island', hint: 'The whole island' },
+  { id: 'island', icon: '🏝', label: 'Beach', hint: 'The whole island from the beach' },
 ]
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 
@@ -115,7 +116,7 @@ const CharacterPicker = ({ compact, onPick, onBack }) => (
         const disabled = compact && c.desktopOnly
         const recommended = compact ? c.id === 'walk' : c.id === 'sleigh'
         return (
-          <button key={c.id} className='picker-card' disabled={disabled} onClick={() => onPick(c.id)}>
+          <button key={c.id} className='picker-card' disabled={disabled} onClick={() => onPick(c.id)} title={`Choose ${c.name}`}>
             <span className='picker-emoji' aria-hidden='true'>{c.emoji}</span>
             <span className='picker-name'>{c.name}</span>
             <span className='picker-blurb'>{c.blurb}</span>
@@ -137,7 +138,7 @@ let enteredOnce = false
 
 const MODE_LABEL = { twinkle: 'Twinkle', rainbow: 'Rainbow', chase: 'Chase', warm: 'Warm white' }
 
-const HolidayControls = ({ fx, set }) => (
+const HolidayControls = ({ fx, set, entered, compact, onTour }) => (
   <div className='holiday' role='toolbar' aria-label='Holiday controls'>
     <button aria-pressed={fx.snowing} onClick={() => set({ snowing: !fx.snowing })}>
       <span aria-hidden='true'>❄</span> {fx.snowing ? 'Stop snow' : 'Let it snow'}
@@ -155,21 +156,26 @@ const HolidayControls = ({ fx, set }) => (
     <button aria-pressed={fx.night} onClick={() => set({ night: !fx.night })}>
       <span aria-hidden='true'>{fx.night ? '☀' : '🌙'}</span> {fx.night ? 'Day' : 'Night'}
     </button>
-    <button aria-pressed={fx.music} onClick={() => set({ music: playJingle(() => set({ music: false })) })}>
-      <span aria-hidden='true'>🔔</span> {fx.music ? 'Stop' : 'Jingle'}
-    </button>
+    {entered && (
+      <button onClick={onTour} title='Show the controls tour again'>
+        <span aria-hidden='true'>🧭</span> Tour
+      </button>
+    )}
+    {entered && <RecordPlayer compact={compact} />}
   </div>
 )
 
 const World = () => {
-  const [fx, setFx] = useState({ night: false, snowing: true, lightsOn: true, mode: 0, music: false })
+  const [fx, setFx] = useState({ night: false, snowing: true, lightsOn: true, mode: 0 })
   const set = (patch) => setFx((f) => ({ ...f, ...patch }))
   const compact = useCompact()
-  const control = useRef({ yaw: 0, zoom: 16, entered: enteredOnce, target: null, teleport: null, joy: null })
+  const control = useRef({ yaw: 0, zoom: 16, entered: enteredOnce, target: null, teleport: null, joy: null, view: 'island' })
   const [entered, setEntered] = useState(enteredOnce)
   const [picking, setPicking] = useState(false)
   const [chosen, setChosen] = useState(null)
-  const [view, setViewState] = useState('follow')
+  // visitors land in Beach view, looking at the whole island
+  const [view, setViewState] = useState('island')
+  const [touring, setTouring] = useState(false)
   const setView = (v) => {
     control.current.view = v
     setViewState(v)
@@ -184,6 +190,7 @@ const World = () => {
     setChosen(id)
     setPicking(false)
     enter()
+    if (!tourSeen()) setTouring(true)
   }
 
   const enter = () => {
@@ -193,6 +200,8 @@ const World = () => {
   }
 
   const onNearStation = useCallback((id) => {
+    // tell Google Tag Manager which place the visitor reached
+    if (id) (window.dataLayer = window.dataLayer || []).push({ event: 'station_open', station_id: id })
     setActive(id)
     setDismissed(null)
   }, [])
@@ -226,7 +235,7 @@ const World = () => {
     }
   }, [active])
 
-  const showPanel = entered && active && dismissed !== active
+  const showPanel = entered && !touring && active && dismissed !== active
 
   return (
     <section className='world'>
@@ -307,7 +316,9 @@ const World = () => {
         </>
       )}
 
-      <HolidayControls fx={fx} set={set} />
+      <HolidayControls fx={fx} set={set} entered={entered} compact={compact} onTour={() => setTouring(true)} />
+
+      {entered && touring && <Tour compact={compact} mode={mode} onClose={() => setTouring(false)} />}
 
       {showPanel && <StationPanel id={active} onClose={() => setDismissed(active)} />}
     </section>
